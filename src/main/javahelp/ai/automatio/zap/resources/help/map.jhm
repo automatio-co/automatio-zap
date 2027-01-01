@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE map
+  PUBLIC "-//Sun Microsystems Inc.//DTD JavaHelp Map Version 1.0//EN"
+         "http://java.sun.com/products/javahelp/map_1_0.dtd">
+
+<map version="1.0">
+    <mapID target="automatio-icon" url="contents/images/automatio.png" />
+    <mapID target="automatio" url="contents/automatio.html" />
+    <mapID target="automatio.options" url="contents/options.html" />
+</map>

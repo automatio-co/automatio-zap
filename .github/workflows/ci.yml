@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [17, 21]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: ./gradlew assemble
+      - run: ./gradlew check
+
+  zap:
+    runs-on: ubuntu-latest
+    env:
+      ZAP_VERSION: 2.17.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - run: ./gradlew assemble
+      - name: Get ZAP
+        run: |
+          curl -fsSL "https://github.com/zaproxy/zaproxy/releases/download/v$ZAP_VERSION/ZAP_${ZAP_VERSION}_Linux.tar.gz" | tar xz -C "$RUNNER_TEMP"
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb
+      - name: Use the add-on in ZAP
+        run: xvfb-run -s "-screen 0 1360x1100x24" node e2e/run.mjs
+        env:
+          ZAP: ${{ runner.temp }}/ZAP_${{ env.ZAP_VERSION }}
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screens
+          path: build/e2e

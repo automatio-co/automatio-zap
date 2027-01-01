@@ -1,0 +1,52 @@
+<!DOCTYPE HTML>
+<HTML>
+<HEAD>
+<META charset="utf-8">
+<TITLE>Automatio</TITLE>
+</HEAD>
+<BODY>
+<H1>Automatio</H1>
+
+Asks the AI agent of <a href="https://automatio.ai">automatio.ai</a> about an alert or a message.
+The agent searches the web and reads public pages. Its answer, with links to the sources, is shown in ZAP.
+It is not a scanner: every question about an alert or a message tells it to send no requests to the host in the text.
+<br>
+You need an account at automatio.ai and an API key, see the <a href="options.html">options</a>.
+
+<H2>Asking</H2>
+<ul>
+<li>Right-click an alert, or a message in the Sites tree, the History or another tab, and choose "AI Assisted" and then "Ask Automatio About This Alert..." or "Ask Automatio About This Message...".</li>
+<li>Choose one of the examples or write your own question. You can change the text from ZAP.</li>
+<li>Press "Ask". You can go on working in the meantime. A question also goes on when ZAP is closed: the answer is there after the next start.</li>
+</ul>
+"Ask Automatio..." in the Tools menu and "New question" in the Automatio tab ask without an alert or a message.
+
+<H2>The Automatio tab</H2>
+The questions are on the left, the chosen answer is on the right.
+<ul>
+<li><b>Copy</b> copies the answer as Markdown text.</li>
+<li><b>Add to the alert</b> adds the question and the answer to "Other Info" of the alert the question was about, so that they are in the reports too. It is available until another session is opened or ZAP is closed.</li>
+<li><b>Remove</b> removes the question and its answer from ZAP. It does not stop the agent.</li>
+</ul>
+
+<H2>What is sent</H2>
+The question, the text from ZAP, a short instruction and the API key are sent to https://automatio.ai, with the connection settings of ZAP. Nothing is sent before you press "Ask".
+<ul>
+<li>Of a message the text has the headers of the request and the response, not the bodies.</li>
+<li>Of an alert it has the name, risk, confidence, CWE, URL, parameter, attack, evidence, description, other info and references.</li>
+<li>These are replaced by &hellip;: the values of cookies, URL parameters and the Authorization header; headers and JSON fields with names such as token, secret, session, password or API key; e-mail addresses; and long strings that look like an ID.</li>
+<li>The host name becomes target.example, unless you untick "Hide the host name".</li>
+</ul>
+This finds common places, not every secret. Read the text before you send it, and check that your agreement with the owner of the system allows it.
+<br><br>
+The last 50 questions and their answers are kept as plain text in the file automatio/questions.json in the ZAP home directory.
+<br><br>
+The answers are written by an AI: check what matters.
+
+<H2>See also</H2>
+<table>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td><a href="https://github.com/automatio-co/automatio-zap">https://github.com/automatio-co/automatio-zap</a></td><td>for the source code and for reporting problems</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;</td><td><a href="https://automatio.ai/privacy">https://automatio.ai/privacy</a></td><td>for the privacy policy of automatio.ai</td></tr>
+</table>
+</BODY>
+</HTML>

@@ -1,0 +1,19 @@
+<!DOCTYPE HTML>
+<HTML>
+<HEAD>
+<META charset="utf-8">
+<TITLE>Automatio Options</TITLE>
+</HEAD>
+<BODY>
+<H1>Automatio Options</H1>
+
+<H2>API key</H2>
+Make the key at <a href="https://automatio.ai/integrations?tab=api-keys">automatio.ai, Integrations, API Keys</a> and tick "Agent runs".
+"Max credits per job" limits what one question can spend.
+<br><br>
+ZAP keeps the key as plain text in its configuration file. ZAP does not check the certificates of the servers it talks to, and that includes automatio.ai: somebody who can change your network traffic could read the key. Make a separate key with a limit for ZAP, and delete it when you no longer need it.
+<br><br>
+To remove the key from ZAP, empty the field.
+
+</BODY>
+</HTML>
