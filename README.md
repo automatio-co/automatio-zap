@@ -1,6 +1,8 @@
 # Automatio for ZAP
 
-Ask an AI agent about an alert or a message in [ZAP](https://www.zaproxy.org). The agent at [automatio.ai](https://automatio.ai) searches the web and reads pages; its answer, with links to the sources, appears in ZAP and can be added to the alert, and so to the report.
+Ask an AI agent about an alert or a message in [ZAP](https://www.zaproxy.org). The agent runs on a large language model (LLM) at [automatio.ai](https://automatio.ai): what you send is processed by that LLM, and its answer can be wrong. The add-on itself connects to no LLM provider and needs no model key, only an API key of automatio.ai.
+
+The agent searches the web and reads pages. Its answer, with links to the sources, appears in ZAP and can be added to the alert, and so to the report.
 
 For example:
 
@@ -10,11 +12,11 @@ For example:
 
 ![An answer about an alert](docs/answer.png)
 
-It is not a scanner: every question about an alert or a message tells the agent to send no requests to the host in the text. It is also not a language model you connect to ZAP; for that there is ZAP's own [LLM add-on](https://www.zaproxy.org/docs/desktop/addons/llm-support/). The two work side by side.
+It is not a scanner: every question about an alert or a message tells the agent to send no requests to the host in the text. If you want to use an LLM of your own choice in ZAP, there is ZAP's [LLM add-on](https://www.zaproxy.org/docs/desktop/addons/llm-support/). The two work side by side.
 
 ## Set up
 
-1. Download `automatio-alpha-1.0.1.zap` from the [releases](https://github.com/automatio-co/automatio-zap/releases). In ZAP, 2.17.0 or later, choose File, Load Add-on File...
+1. Download `automatio-alpha-1.0.2.zap` from the [releases](https://github.com/automatio-co/automatio-zap/releases). In ZAP, 2.17.0 or later, choose File, Load Add-on File...
 2. Make an API key at [automatio.ai, Integrations, API Keys](https://automatio.ai/integrations?tab=api-keys) and tick "Agent runs". "Max credits per job" limits what one question can spend.
 3. In ZAP open Tools, Options, Automatio and enter the key.
 
@@ -42,7 +44,7 @@ Tools, Ask Automatio... asks without an alert or a message.
 - Pictures in an answer become links, so showing it loads nothing.
 - The add-on itself collects no usage data. Privacy policy of the service: https://automatio.ai/privacy
 
-The answers are written by an AI. Check what matters.
+The answers are written by an LLM. Check what matters.
 
 ## When something goes wrong
 
@@ -59,7 +61,7 @@ Other problems: [open an issue](https://github.com/automatio-co/automatio-zap/is
 Needs a JDK, 17 or later.
 
 ```bash
-./gradlew assemble    # build/zapAddOn/bin/automatio-alpha-1.0.1.zap
+./gradlew assemble    # build/zapAddOn/bin/automatio-alpha-1.0.2.zap
 ./gradlew check       # unit tests and formatting
 JAVA_HOME=/path/to/jdk ZAP=/path/to/ZAP_2.17.1 node e2e/run.mjs
 ```

@@ -8,7 +8,7 @@ plugins {
     id("org.zaproxy.common")
 }
 
-description = "Asks a web research agent about an alert or a message."
+description = "Asks an AI agent (an LLM at automatio.ai that searches the web) about an alert or a message."
 
 zapAddOn {
     addOnId.set("automatio")

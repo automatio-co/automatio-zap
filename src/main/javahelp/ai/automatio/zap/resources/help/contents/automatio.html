@@ -7,7 +7,10 @@
 <BODY>
 <H1>Automatio</H1>
 
-Asks the AI agent of <a href="https://automatio.ai">automatio.ai</a> about an alert or a message.
+Asks an AI agent about an alert or a message.
+The agent runs on a large language model (LLM) at <a href="https://automatio.ai">automatio.ai</a>: what you send is processed by that LLM, and its answer can be wrong.
+The add-on itself connects to no LLM provider and needs no model key, only an API key of automatio.ai.
+<br><br>
 The agent searches the web and reads public pages. Its answer, with links to the sources, is shown in ZAP.
 It is not a scanner: every question about an alert or a message tells it to send no requests to the host in the text.
 <br>
@@ -41,7 +44,7 @@ This finds common places, not every secret. Read the text before you send it, an
 <br><br>
 The last 50 questions and their answers are kept as plain text in the file automatio/questions.json in the ZAP home directory.
 <br><br>
-The answers are written by an AI: check what matters.
+The answers are written by an LLM: check what matters.
 
 <H2>See also</H2>
 <table>
