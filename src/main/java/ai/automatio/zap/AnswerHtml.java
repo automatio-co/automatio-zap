@@ -8,6 +8,8 @@ package ai.automatio.zap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.commonmark.Extension;
+import org.commonmark.ext.autolink.AutolinkExtension;
 import org.commonmark.ext.gfm.tables.TablesExtension;
 import org.commonmark.node.Image;
 import org.commonmark.node.Node;
@@ -19,8 +21,8 @@ import org.commonmark.renderer.html.HtmlRenderer;
 /** Turns an answer into HTML that loads nothing: markup is shown as text, a picture is a link. */
 final class AnswerHtml {
 
-    private static final List<TablesExtension> EXTENSIONS =
-            List.of((TablesExtension) TablesExtension.create());
+    private static final List<Extension> EXTENSIONS =
+            List.of(TablesExtension.create(), AutolinkExtension.create());
     private static final Parser PARSER = Parser.builder().extensions(EXTENSIONS).build();
     private static final HtmlRenderer RENDERER =
             HtmlRenderer.builder()

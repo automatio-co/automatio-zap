@@ -1,0 +1,9 @@
+The add-on contains these libraries:
+
+commonmark-java, https://github.com/commonmark/commonmark-java
+Copyright (c) 2015 Robin Stocker
+BSD 2-Clause License, see LICENSE.txt in this folder of the add-on file
+
+autolink-java, https://github.com/robinst/autolink-java
+Copyright (c) 2015 Robin Stocker
+MIT License, with the same terms as in https://github.com/automatio-co/automatio-zap/blob/main/LICENSE

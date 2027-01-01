@@ -14,7 +14,7 @@ It is not a scanner: every question about an alert or a message tells the agent 
 
 ## Set up
 
-1. Download `automatio-alpha-1.0.0.zap` from the [releases](https://github.com/automatio-co/automatio-zap/releases). In ZAP, 2.17.0 or later, choose File, Load Add-on File...
+1. Download `automatio-alpha-1.0.1.zap` from the [releases](https://github.com/automatio-co/automatio-zap/releases). In ZAP, 2.17.0 or later, choose File, Load Add-on File...
 2. Make an API key at [automatio.ai, Integrations, API Keys](https://automatio.ai/integrations?tab=api-keys) and tick "Agent runs". "Max credits per job" limits what one question can spend.
 3. In ZAP open Tools, Options, Automatio and enter the key.
 
@@ -59,11 +59,11 @@ Other problems: [open an issue](https://github.com/automatio-co/automatio-zap/is
 Needs a JDK, 17 or later.
 
 ```bash
-./gradlew assemble    # build/zapAddOn/bin/automatio-alpha-1.0.0.zap
+./gradlew assemble    # build/zapAddOn/bin/automatio-alpha-1.0.1.zap
 ./gradlew check       # unit tests and formatting
 JAVA_HOME=/path/to/jdk ZAP=/path/to/ZAP_2.17.1 node e2e/run.mjs
 ```
 
 The last command starts ZAP with a new home, its window included, and uses the add-on with the mouse; the calls to automatio.ai are answered on your computer. It was run with ZAP 2.17.1 on Linux. macOS and Windows are not tested.
 
-The add-on is made by Automatio, not by the ZAP team. MIT licence; it contains [commonmark-java](https://github.com/commonmark/commonmark-java) (BSD 2-Clause).
+The add-on is made by Automatio, not by the ZAP team. MIT licence; the libraries it contains are in [THIRD-PARTY.txt](THIRD-PARTY.txt).

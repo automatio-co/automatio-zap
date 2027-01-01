@@ -35,6 +35,13 @@ class AnswerHtmlUnitTest {
     }
 
     @Test
+    void shouldLinkABareAddress() {
+        assertTrue(
+                AnswerHtml.render("see https://x.test/1.")
+                        .contains(" href=\"https://x.test/1\">https://x.test/1</a>."));
+    }
+
+    @Test
     void shouldShowTables() {
         assertTrue(AnswerHtml.render("| a | b |\n|---|---|\n| 1 | 2 |").contains("<td>1</td>"));
     }

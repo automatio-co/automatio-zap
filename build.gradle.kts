@@ -65,11 +65,16 @@ dependencies {
     compileOnly("org.zaproxy.addon:commonlib:1.36.0")
     implementation("org.commonmark:commonmark:0.33.0")
     implementation("org.commonmark:commonmark-ext-gfm-tables:0.33.0")
+    implementation("org.commonmark:commonmark-ext-autolink:0.33.0")
 
     testImplementation("org.zaproxy.addon:commonlib:1.36.0")
     testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.processResources {
+    from("THIRD-PARTY.txt") { into("META-INF") }
 }
 
 tasks.test {
